@@ -2,11 +2,6 @@
 
 all : report/count_report.html
 
-clean :
-	rm -f results/isles.dat results/figure/isles.png   # add the other books
-	rm -f report/count_report.html
-	rm -rf report/count_report_files
-	
 
 # count the words in each book
 results/isles.dat : data/isles.txt scripts/wordcount.py
@@ -40,3 +35,12 @@ results/figure/sierra.png : results/sierra.dat scripts/plotcount.py
 # render the report from the four figures
 report/count_report.html : report/count_report.qmd results/figure/isles.png results/figure/abyss.png results/figure/last.png results/figure/sierra.png
 	quarto render report/count_report.qmd
+
+clean :
+	rm -f results/isles.dat results/figure/isles.png
+	rm -f results/abyss.dat results/figure/abyss.png     
+	rm -f results/last.dat results/figure/last.png      
+	rm -f results/sierra.dat results/figure/sierra.png
+	rm -f report/count_report.html
+	rm -rf report/count_report_files
+	
